@@ -1,0 +1,165 @@
+:root {
+  color-scheme: light dark;
+  --bg: #f4f4f2;
+  --card: #ffffff;
+  --text: #1c1b19;
+  --muted: #67625c;
+  --border: #dedbd6;
+  --accent: #2f5bea;
+  --accent-text: #ffffff;
+  --accent-soft: #eaf0ff;
+  --error: #b42318;
+  --error-soft: #fdeceb;
+  --success: #08703f;
+  --success-soft: #e6f5ec;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121211;
+    --card: #1c1b1a;
+    --text: #f1efec;
+    --muted: #a39e97;
+    --border: #36332f;
+    --accent: #8aa6ff;
+    --accent-text: #0d1430;
+    --accent-soft: #1d2542;
+    --error: #ff9b91;
+    --error-soft: #3b1f1c;
+    --success: #74d6a3;
+    --success-soft: #142e20;
+  }
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 48px 16px;
+  background: var(--bg);
+  color: var(--text);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.card {
+  width: 100%;
+  max-width: 560px;
+  padding: 32px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+
+h1 { margin: 0 0 4px; font-size: 1.6rem; letter-spacing: -0.01em; }
+.lede { margin: 0 0 24px; color: var(--muted); }
+
+.tabs {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  margin-bottom: 16px;
+  background: var(--bg);
+  border-radius: 10px;
+}
+.tabs button {
+  flex: 1;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  cursor: pointer;
+}
+.tabs button[aria-selected="true"] {
+  background: var(--card);
+  color: var(--text);
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.12);
+}
+
+.drop {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 36px 16px;
+  border: 2px dashed var(--border);
+  border-radius: 12px;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+.drop > * { pointer-events: none; }
+.drop:hover, .drop.dragging { border-color: var(--accent); background: var(--accent-soft); }
+.drop:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+.drop.has-file { border-style: solid; }
+.drop input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.drop-title { font-weight: 600; overflow-wrap: anywhere; }
+.drop-title u { color: var(--accent); }
+
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.field { display: grid; gap: 6px; align-content: start; margin-top: 16px; }
+label { font-weight: 600; font-size: 0.925rem; }
+
+input[type="url"], input[type="number"], select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--text);
+  font: inherit;
+}
+input:focus-visible, select:focus-visible, button:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.hint { margin: 0; font-size: 0.85rem; color: var(--muted); }
+.info { margin: 12px 0 0; font-size: 0.925rem; color: var(--muted); }
+
+details { margin-top: 20px; }
+summary { cursor: pointer; font-size: 0.925rem; color: var(--muted); }
+details[open] summary { color: var(--text); }
+
+.primary {
+  width: 100%;
+  margin-top: 24px;
+  padding: 12px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--accent);
+  color: var(--accent-text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.primary:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.status { margin: 12px 0 0; font-size: 0.925rem; color: var(--muted); }
+.status:empty { display: none; }
+.status.error, .status.success { padding: 10px 12px; border-radius: 8px; }
+.status.error { color: var(--error); background: var(--error-soft); }
+.status.success { color: var(--success); background: var(--success-soft); }
+
+footer {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+@media (max-width: 520px) {
+  body { padding: 16px; }
+  .card { padding: 20px; }
+  .row { grid-template-columns: 1fr; gap: 0; }
+}

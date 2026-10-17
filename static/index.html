@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Row Shuffler</title>
+  <meta name="description" content="Put the rows of a CSV, Excel file or Google Sheet in random order.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%232f5bea'/><path d='M8 10h16M8 16h10M8 22h13' stroke='white' stroke-width='3' stroke-linecap='round'/></svg>">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="card">
+    <header>
+      <h1>Row Shuffler</h1>
+      <p class="lede">Put the rows of a CSV, Excel file or Google Sheet in random order. The header row stays on top.</p>
+    </header>
+
+    <form id="form" novalidate>
+      <div class="tabs" role="tablist" aria-label="Where the data comes from">
+        <button type="button" role="tab" id="tab-file" aria-selected="true" aria-controls="panel-file">Upload a file</button>
+        <button type="button" role="tab" id="tab-url" aria-selected="false" aria-controls="panel-url">Google Sheets link</button>
+      </div>
+
+      <section id="panel-file" role="tabpanel" aria-labelledby="tab-file">
+        <label class="drop" id="drop">
+          <input type="file" id="file" accept=".csv,.tsv,.xlsx,.xlsm,.xls,.ods">
+          <span class="drop-title" id="drop-title">Drop a file here or <u>browse</u></span>
+          <span class="hint" id="drop-hint">CSV, TSV, XLSX, XLSM, XLS or ODS · up to 10 MB</span>
+        </label>
+      </section>
+
+      <section id="panel-url" role="tabpanel" aria-labelledby="tab-url" hidden>
+        <div class="field">
+          <label for="url">Sheet link</label>
+          <input type="url" id="url" placeholder="https://docs.google.com/spreadsheets/d/…" autocomplete="off" spellcheck="false">
+          <p class="hint">Share the sheet as <strong>Anyone with the link can view</strong> first.</p>
+        </div>
+      </section>
+
+      <p class="info" id="info" hidden></p>
+
+      <div class="field" id="sheet-field" hidden>
+        <label for="sheet">Sheet to shuffle</label>
+        <select id="sheet"></select>
+        <p class="hint">If you pick one sheet, an Excel download keeps the other sheets unchanged.</p>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="header-rows">Rows to keep at the top</label>
+          <input type="number" id="header-rows" min="0" max="100000" value="1" inputmode="numeric">
+          <p class="hint">1 keeps the header row. Use 0 if there's no header.</p>
+        </div>
+        <div class="field">
+          <label for="format">Download as</label>
+          <select id="format">
+            <option value="">Same as input</option>
+            <option value="xlsx">Excel (.xlsx)</option>
+            <option value="csv">CSV (.csv)</option>
+            <option value="tsv">TSV (.tsv)</option>
+          </select>
+        </div>
+      </div>
+
+      <details>
+        <summary>Repeat an earlier order</summary>
+        <div class="field">
+          <label for="seed">Seed</label>
+          <input type="number" id="seed" min="0" placeholder="Leave empty for a new random order" inputmode="numeric">
+          <p class="hint">The same file with the same seed always gives the same order.</p>
+        </div>
+      </details>
+
+      <button type="submit" id="submit" class="primary" disabled>Shuffle and download</button>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+    </form>
+
+    <footer>Files are processed in memory and never stored.</footer>
+  </main>
+</body>
+</html>
